@@ -4,13 +4,16 @@
 \alias{eventMatch}
 \title{Match Market Orders (takers) to Limit Orders (makers).}
 \usage{
-eventMatch(events, cut.off.ms = 5000)
+eventMatch(events, cut.off.ms = 5000, vol.tol = 1e-06)
 }
 \arguments{
 \item{events}{data frame of order book events.}
 
 \item{cut.off.ms}{events occuring outside of this time (in milliseconds) 
 will be considered as candidate matches.}
+
+\item{vol.tol}{maximum relative difference between bid and ask fill volumes
+to consider a match (handles small rounding discrepancies).}
 }
 \description{
 Matches corresponding Bid(s) and Ask(s) for each trade event.
